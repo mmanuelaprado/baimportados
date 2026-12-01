@@ -1,0 +1,6 @@
+{
+  "name": "BA IMPORTADOS — Grupo VIP",
+  "description": "Entre gratuitamente no grupo VIP da BA IMPORTADOS no WhatsApp e fique por dentro das melhores promoções de canetas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

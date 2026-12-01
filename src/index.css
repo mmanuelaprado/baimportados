@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    width: 100%;
+  }
+
+  body {
+    margin: 0;
+    width: 100%;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sans-body {
+  font-family: var(--font-sans);
+}
+
+/* Metallic gold text finish */
+.text-gold-metallic {
+  background: linear-gradient(
+    135deg,
+    #b68416 0%,
+    #f3d98d 28%,
+    #fff4cc 48%,
+    #d4a52c 68%,
+    #9f6e0b 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gleaming gold ribbon gradient */
+.bg-gold-metallic {
+  background: linear-gradient(
+    115deg,
+    #b88618 0%,
+    #d4a52c 24%,
+    #f8e3a1 48%,
+    #d4a52c 72%,
+    #a87911 100%
+  );
+}
+
+/* Emerald velvet gradient */
+.bg-emerald-luxury {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #086631 0%,
+    #003b20 55%,
+    #002614 100%
+  );
+}
+
+/* Smooth entrance animations */
+@keyframes fadeDownSoft {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes badgeEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-logo-enter {
+  animation: fadeDownSoft 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-seal-enter {
+  animation: badgeEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+}
+
+.animate-headline-enter {
+  animation: fadeUpSoft 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+/* Subtle metallic sheen sweep (gold ribbon, urgency strip, main CTA) */
+@keyframes ctaShimmer {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  42%,
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+.animate-cta-shimmer {
+  animation: ctaShimmer 3.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.animate-gold-sheen {
+  animation: ctaShimmer 5.2s cubic-bezier(0.16, 1, 0.3, 1) 0.8s infinite;
+}
+
+.animate-strip-sheen {
+  animation: ctaShimmer 4.6s cubic-bezier(0.16, 1, 0.3, 1) 1.4s infinite;
+}
+
+/* Delicate continuous float for benefit cards */
+@keyframes cardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.animate-card-float {
+  animation: cardFloat 4.2s ease-in-out infinite;
+}
+
+/* Gentle breathing pulse + luminosity for primary WhatsApp CTA */
+@keyframes ctaGentlePulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.016);
+  }
+}
+
+@keyframes haloGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.04);
+  }
+}
+
+.animate-cta-pulse {
+  animation: ctaGentlePulse 3.2s ease-in-out infinite;
+}
+
+.animate-halo-glow {
+  animation: haloGlow 3.2s ease-in-out infinite;
+}
+
+/* Floating WhatsApp button: gentle vertical bob + discreet pulse ring */
+@keyframes whatsappFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes whatsappPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  75%,
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-float {
+  animation: whatsappFloat 3.4s ease-in-out infinite;
+}
+
+.animate-whatsapp-pulse {
+  animation: whatsappPulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-enter,
+  .animate-seal-enter,
+  .animate-headline-enter,
+  .animate-cta-shimmer,
+  .animate-gold-sheen,
+  .animate-strip-sheen,
+  .animate-card-float,
+  .animate-cta-pulse,
+  .animate-halo-glow,
+  .animate-whatsapp-float,
+  .animate-whatsapp-pulse {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
