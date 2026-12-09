@@ -1,11 +1,18 @@
 import React, { useState } from 'react';
-import { BellRing, Tag, Zap, PackageCheck, Compass } from 'lucide-react';
+import {
+  AlertTriangle,
+  BellRing,
+  Tag,
+  Zap,
+  PackageCheck,
+  Compass,
+} from 'lucide-react';
 import { BrandLogo, CrownIcon } from './components/BrandLogo';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
 
 const BACKGROUND_IMAGE_URL =
   '/src/assets/images/tg15_tirzepatida_modern_amber_1796834393929.jpg';
-const PRODUCT_PNG_URL = '/assets/images/tg15_tirzepatida_cutout.png';
+const PRODUCT_PNG_URL = '/assets/aistudio/imagem_produto__1__b9db34b8.png';
 
 const WHATSAPP_VIP_URL = 'https://chat.whatsapp.com/LorvCafVodrIN0hx5OkgJb';
 const WHATSAPP_DIRECT_URL = 'https://wa.me/557199269529';
@@ -35,6 +42,15 @@ const BENEFITS = [
 
 export default function App() {
   const [imageError, setImageError] = useState(false);
+  const [clickedFullGroups, setClickedFullGroups] = useState<
+    Record<number, boolean>
+  >({});
+  const [fullNoticeGroup, setFullNoticeGroup] = useState<number | null>(null);
+
+  const handleFullGroupClick = (groupNumber: 1 | 2) => {
+    setClickedFullGroups((prev) => ({ ...prev, [groupNumber]: true }));
+    setFullNoticeGroup(groupNumber);
+  };
 
   return (
     <div className="min-h-[100dvh] w-full max-w-[100vw] bg-[#1B0B04] bg-[radial-gradient(ellipse_at_top,_#4E220B_0%,_#240E04_50%,_#140702_100%)] flex flex-col items-center justify-center sm:py-[clamp(10px,2dvh,22px)] sm:px-4">
@@ -122,17 +138,17 @@ export default function App() {
             />
 
             {!imageError ? (
-              <div className="relative z-10 flex flex-col items-center">
+              <div className="relative z-10 flex flex-col items-center -my-[clamp(6px,1dvh,12px)]">
                 <img
                   src={PRODUCT_PNG_URL}
                   alt="T.G. 15 Tirzepatida 15 mg/0,5mL — Caixa e frasco"
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}
-                  className="animate-product-float relative z-10 h-[clamp(136px,21dvh,206px)] w-auto max-w-[88%] object-contain drop-shadow-[0_14px_22px_rgba(43,18,6,0.28)] select-none"
+                  className="animate-product-float relative z-10 h-[clamp(164px,24.5dvh,236px)] w-auto max-w-[92%] object-contain drop-shadow-[0_14px_18px_rgba(43,18,6,0.28)] select-none"
                 />
-                {/* Sombra suave de contato abaixo do PNG */}
+                {/* Leve sombreado de contato abaixo do produto */}
                 <div
-                  className="-mt-1.5 w-[clamp(140px,42vw,220px)] h-2.5 rounded-full bg-[#2B1206]/22 blur-[5px]"
+                  className="-mt-4 w-[clamp(145px,44vw,225px)] h-3 rounded-full bg-[#2B1206]/24 blur-[6px]"
                   aria-hidden="true"
                 />
               </div>
@@ -184,57 +200,113 @@ export default function App() {
 
         {/* DOCK INFERIOR MODERNO EM ESPRESSO PROFUNDO & ÂMBAR */}
         <section className="relative z-10 bg-gradient-to-b from-[#2E1306] via-[#220D03] to-[#160802] rounded-t-[24px] border-t border-[#F59E0B]/55 px-[clamp(14px,4vw,24px)] pt-[clamp(8px,1.25dvh,14px)] pb-[clamp(7px,1.2dvh,14px)] text-center flex flex-col items-center justify-center shrink-0 shadow-[0_-10px_30px_rgba(43,18,6,0.18)]">
-          {/* CHAMADA FINAL com ícone de sino */}
-          <div className="relative inline-flex items-center justify-center gap-2 px-3.5 py-[clamp(3px,0.5dvh,5px)] rounded-md bg-[#4A1F0A]/75 border border-[#F59E0B]/45 mb-[clamp(5px,0.85dvh,10px)] overflow-hidden">
-            <span
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FDE047]/25 to-transparent animate-strip-sheen"
-              aria-hidden="true"
-            />
-            <BellRing
-              className="relative z-10 w-[clamp(11px,1.5dvh,14px)] h-[clamp(11px,1.5dvh,14px)] text-[#FBBF24] shrink-0"
-              strokeWidth={2.2}
-              aria-hidden="true"
-            />
-            <span className="relative z-10 text-[clamp(9.5px,1.28dvh,11.5px)] font-extrabold tracking-[0.07em] text-[#FFFDF8] whitespace-nowrap leading-none">
-              ENTRE NO GRUPO E NÃO PERCA!
-            </span>
-          </div>
-
-          {/* BOTÕES DE REDIRECIONAMENTO */}
-          <div className="w-full flex flex-col gap-[clamp(5px,0.85dvh,8px)]">
-            {/* BOTÃO 1: REDIRECIONAMENTO PARA O GRUPO VIP (Âmbar Dourado Metálico) */}
-            <div className="relative w-full">
-              <span
-                className="pointer-events-none absolute -inset-1 rounded-2xl bg-[radial-gradient(ellipse_at_center,_rgba(251,191,36,0.42)_0%,_rgba(245,158,11,0.22)_55%,_transparent_75%)] blur-md animate-halo-glow"
+          {/* CHAMADA FINAL ou AVISO DE GRUPO CHEIO */}
+          {fullNoticeGroup !== null ? (
+            <div
+              role="status"
+              aria-live="polite"
+              className="relative inline-flex items-center justify-center gap-2 px-3.5 py-[clamp(4px,0.6dvh,6px)] rounded-md bg-[#7F1D1D]/95 border border-[#FCA5A5]/70 mb-[clamp(6px,0.9dvh,10px)] shadow-[0_4px_14px_rgba(127,29,29,0.45)]"
+            >
+              <AlertTriangle
+                className="relative z-10 w-[clamp(12px,1.6dvh,15px)] h-[clamp(12px,1.6dvh,15px)] text-[#FEF08A] shrink-0"
+                strokeWidth={2.3}
                 aria-hidden="true"
               />
-              <a
-                href={WHATSAPP_VIP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="animate-cta-pulse group relative flex items-center justify-center gap-3 w-full px-4 py-[clamp(6px,1.05dvh,11px)] rounded-2xl bg-gradient-to-b from-[#FDE047] via-[#F59E0B] to-[#D97706] border-2 border-[#FEF08A] shadow-[0_10px_28px_rgba(245,158,11,0.4),inset_0_1px_1px_rgba(255,255,255,0.75)] hover:brightness-105 active:scale-[0.98] transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047] overflow-hidden"
+              <span className="relative z-10 text-[clamp(9.5px,1.28dvh,11.5px)] font-extrabold tracking-[0.07em] text-[#FEF2F2] whitespace-nowrap leading-none">
+                GRUPO CHEIO
+              </span>
+            </div>
+          ) : (
+            <div className="relative inline-flex items-center justify-center gap-2 px-3.5 py-[clamp(3px,0.5dvh,5px)] rounded-md bg-[#4A1F0A]/75 border border-[#F59E0B]/45 mb-[clamp(5px,0.85dvh,10px)] overflow-hidden">
+              <span
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FDE047]/25 to-transparent animate-strip-sheen"
+                aria-hidden="true"
+              />
+              <BellRing
+                className="relative z-10 w-[clamp(11px,1.5dvh,14px)] h-[clamp(11px,1.5dvh,14px)] text-[#FBBF24] shrink-0"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+              <span className="relative z-10 text-[clamp(9.5px,1.28dvh,11.5px)] font-extrabold tracking-[0.07em] text-[#FFFDF8] whitespace-nowrap leading-none">
+                ENTRE NO GRUPO E NÃO PERCA!
+              </span>
+            </div>
+          )}
+
+          {/* BOTÕES DE REDIRECIONAMENTO */}
+          <div className="w-full flex flex-col gap-[clamp(6px,0.9dvh,9px)]">
+            {/* OPÇÕES DOS GRUPOS 1, 2 E 3 */}
+            <div className="grid grid-cols-3 gap-[clamp(5px,1.5vw,8px)] w-full">
+              {/* GRUPO 1 */}
+              <button
+                type="button"
+                onClick={() => handleFullGroupClick(1)}
+                className={`relative flex flex-col items-center justify-center px-1.5 py-[clamp(7px,1.1dvh,11px)] rounded-xl border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047] ${
+                  clickedFullGroups[1]
+                    ? 'bg-[#3B1808]/95 border-[#FCA5A5]/55 text-[#FCA5A5] shadow-inner'
+                    : 'bg-gradient-to-b from-[#FDE047] via-[#F59E0B] to-[#D97706] border-[#FEF08A] text-[#240D03] shadow-[0_6px_18px_rgba(245,158,11,0.32),inset_0_1px_1px_rgba(255,255,255,0.7)] hover:brightness-105 active:scale-[0.97]'
+                }`}
               >
                 <span
-                  className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent animate-cta-shimmer"
+                  className={`text-[clamp(8px,1.05dvh,9.5px)] font-bold tracking-[0.06em] uppercase leading-none whitespace-nowrap ${
+                    clickedFullGroups[1] ? 'text-[#FECACA]/80' : 'text-[#4A1F0A]'
+                  }`}
+                >
+                  {clickedFullGroups[1] ? 'GRUPO 1' : 'ENTRE NO'}
+                </span>
+                <span className="mt-1 text-[clamp(11.5px,1.65dvh,14.5px)] font-extrabold tracking-wide leading-none whitespace-nowrap">
+                  {clickedFullGroups[1] ? 'CHEIO' : 'GRUPO 1'}
+                </span>
+              </button>
+
+              {/* GRUPO 2 */}
+              <button
+                type="button"
+                onClick={() => handleFullGroupClick(2)}
+                className={`relative flex flex-col items-center justify-center px-1.5 py-[clamp(7px,1.1dvh,11px)] rounded-xl border transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047] ${
+                  clickedFullGroups[2]
+                    ? 'bg-[#3B1808]/95 border-[#FCA5A5]/55 text-[#FCA5A5] shadow-inner'
+                    : 'bg-gradient-to-b from-[#FDE047] via-[#F59E0B] to-[#D97706] border-[#FEF08A] text-[#240D03] shadow-[0_6px_18px_rgba(245,158,11,0.32),inset_0_1px_1px_rgba(255,255,255,0.7)] hover:brightness-105 active:scale-[0.97]'
+                }`}
+              >
+                <span
+                  className={`text-[clamp(8px,1.05dvh,9.5px)] font-bold tracking-[0.06em] uppercase leading-none whitespace-nowrap ${
+                    clickedFullGroups[2] ? 'text-[#FECACA]/80' : 'text-[#4A1F0A]'
+                  }`}
+                >
+                  {clickedFullGroups[2] ? 'GRUPO 2' : 'ENTRE NO'}
+                </span>
+                <span className="mt-1 text-[clamp(11.5px,1.65dvh,14.5px)] font-extrabold tracking-wide leading-none whitespace-nowrap">
+                  {clickedFullGroups[2] ? 'CHEIO' : 'GRUPO 2'}
+                </span>
+              </button>
+
+              {/* GRUPO 3 (Redireciona para o grupo oficial do WhatsApp) */}
+              <div className="relative">
+                <span
+                  className={`pointer-events-none absolute -inset-1 rounded-xl bg-[radial-gradient(ellipse_at_center,_rgba(251,191,36,0.5)_0%,_rgba(245,158,11,0.25)_55%,_transparent_75%)] blur-sm animate-halo-glow ${
+                    fullNoticeGroup !== null ? 'opacity-100' : 'opacity-65'
+                  }`}
                   aria-hidden="true"
                 />
-
-                <div className="relative z-10 w-[clamp(28px,3.8dvh,36px)] h-[clamp(28px,3.8dvh,36px)] rounded-full bg-[#2B1206]/12 border border-[#2B1206]/25 flex items-center justify-center shrink-0">
-                  <CrownIcon
-                    variant="espresso"
-                    className="w-[clamp(17px,2.2dvh,22px)] h-[clamp(12px,1.6dvh,15px)]"
+                <a
+                  href={WHATSAPP_VIP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="animate-cta-pulse relative flex flex-col items-center justify-center w-full h-full px-1.5 py-[clamp(7px,1.1dvh,11px)] rounded-xl bg-gradient-to-b from-[#FDE047] via-[#F59E0B] to-[#D97706] border-2 border-[#FEF08A] text-[#240D03] shadow-[0_8px_22px_rgba(245,158,11,0.42),inset_0_1px_1px_rgba(255,255,255,0.75)] hover:brightness-105 active:scale-[0.97] transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#FDE047] overflow-hidden"
+                >
+                  <span
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/45 to-transparent animate-cta-shimmer"
+                    aria-hidden="true"
                   />
-                </div>
-
-                <div className="relative z-10 flex flex-col items-start text-left">
-                  <span className="text-[clamp(14px,2.05dvh,18px)] font-extrabold tracking-wide text-[#240D03] leading-none whitespace-nowrap">
-                    ENTRAR NO GRUPO VIP
+                  <span className="relative z-10 text-[clamp(8px,1.05dvh,9.5px)] font-bold tracking-[0.06em] text-[#4A1F0A] uppercase leading-none whitespace-nowrap">
+                    ENTRE NO
                   </span>
-                  <span className="mt-[clamp(2px,0.3dvh,3px)] text-[clamp(9px,1.2dvh,11px)] font-bold tracking-[0.06em] text-[#4A1F0A] leading-none whitespace-nowrap">
-                    TOQUE AQUI E PARTICIPE GRÁTIS
+                  <span className="relative z-10 mt-1 text-[clamp(11.5px,1.65dvh,14.5px)] font-extrabold tracking-wide text-[#240D03] leading-none whitespace-nowrap">
+                    GRUPO 3
                   </span>
-                </div>
-              </a>
+                </a>
+              </div>
             </div>
 
             {/* BOTÃO 2: CHAME NO WHATSAPP (Verde WhatsApp com detalhe dourado) */}
