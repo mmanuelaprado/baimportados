@@ -73,11 +73,11 @@ export function BrandLogo() {
   return (
     <div className="flex flex-col items-center select-none" aria-label="BA IMPORTADOS">
       {/* Small royal amber-gold crown over the initials */}
-      <CrownIcon className="w-[clamp(24px,3.6dvh,32px)] h-[clamp(16px,2.5dvh,22px)] mb-[clamp(1px,0.25dvh,3px)] drop-shadow-[0_2px_6px_rgba(217,119,6,0.3)]" />
+      <CrownIcon className="w-[clamp(22px,3.2dvh,30px)] h-[clamp(15px,2.2dvh,21px)] mb-[clamp(1px,0.2dvh,3px)] drop-shadow-[0_2px_6px_rgba(217,119,6,0.3)]" />
 
       {/* Large luxury BA monogram in deep espresso with warm metallic sheen */}
       <div className="relative flex items-center justify-center">
-        <span className="font-display text-[clamp(2rem,5dvh,3.15rem)] font-extrabold tracking-[0.06em] leading-none text-[#2B1206] drop-shadow-[0_2px_10px_rgba(245,158,11,0.18)]">
+        <span className="font-display text-[clamp(1.85rem,4.4dvh,2.9rem)] font-extrabold tracking-[0.06em] leading-none text-[#2B1206] drop-shadow-[0_2px_10px_rgba(245,158,11,0.18)]">
           BA
         </span>
       </div>

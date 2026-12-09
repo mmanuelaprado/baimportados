@@ -1,11 +1,9 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import {
   AlertTriangle,
   BellRing,
-  Tag,
-  Zap,
   PackageCheck,
-  Compass,
+  Scale,
 } from 'lucide-react';
 import { BrandLogo, CrownIcon } from './components/BrandLogo';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
@@ -17,39 +15,54 @@ const PRODUCT_PNG_URL = '/assets/aistudio/imagem_produto__1__b9db34b8.png';
 const WHATSAPP_VIP_URL = 'https://chat.whatsapp.com/LorvCafVodrIN0hx5OkgJb';
 const WHATSAPP_DIRECT_URL = 'https://wa.me/557199269529';
 
-const BENEFITS = [
-  {
-    id: 'promocoes',
-    title: 'PROMOÇÕES EXCLUSIVAS',
-    icon: Tag,
-  },
-  {
-    id: 'novidades',
-    title: 'NOVIDADES EM PRIMEIRA MÃO',
-    icon: Zap,
-  },
-  {
-    id: 'produtos',
-    title: 'PRODUTOS E INFORMAÇÕES',
-    icon: PackageCheck,
-  },
-  {
-    id: 'dicas',
-    title: 'DICAS E ORIENTAÇÕES',
-    icon: Compass,
-  },
-] as const;
-
 export default function App() {
   const [imageError, setImageError] = useState(false);
   const [clickedFullGroups, setClickedFullGroups] = useState<
     Record<number, boolean>
   >({});
   const [fullNoticeGroup, setFullNoticeGroup] = useState<number | null>(null);
+  const [weightGoal, setWeightGoal] = useState('');
+  const [weightError, setWeightError] = useState(false);
+  const weightInputRef = useRef<HTMLInputElement>(null);
+  const weightOkLinkRef = useRef<HTMLAnchorElement>(null);
+
+  const trimmedWeight = weightGoal.trim();
+  const formattedWeight = trimmedWeight
+    ? /\b(kg|quilo|quilos|kilo|kilos)\b/i.test(trimmedWeight)
+      ? trimmedWeight
+      : `${trimmedWeight} kg`
+    : '';
+  const whatsappWeightMessage = formattedWeight
+    ? `Olá! Eu quero perder ${formattedWeight}`
+    : '';
+  const whatsappWeightUrl = whatsappWeightMessage
+    ? `${WHATSAPP_DIRECT_URL}?text=${encodeURIComponent(whatsappWeightMessage)}`
+    : WHATSAPP_DIRECT_URL;
 
   const handleFullGroupClick = (groupNumber: 1 | 2) => {
     setClickedFullGroups((prev) => ({ ...prev, [groupNumber]: true }));
     setFullNoticeGroup(groupNumber);
+  };
+
+  const handleWeightSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!trimmedWeight) {
+      setWeightError(true);
+      weightInputRef.current?.focus();
+      return;
+    }
+    setWeightError(false);
+    weightOkLinkRef.current?.click();
+  };
+
+  const handleWeightOkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!trimmedWeight) {
+      e.preventDefault();
+      setWeightError(true);
+      weightInputRef.current?.focus();
+    } else {
+      setWeightError(false);
+    }
   };
 
   return (
@@ -127,13 +140,13 @@ export default function App() {
           </div>
         </section>
 
-        {/* SEÇÃO CENTRAL: PNG MAIOR DO PRODUTO COM ANIMAÇÃO + PREÇO + 4 BENEFÍCIOS */}
-        <section className="relative z-10 px-[clamp(12px,3.4vw,20px)] pt-[clamp(2px,0.4dvh,6px)] pb-[clamp(7px,1.1dvh,13px)] flex-1 flex flex-col justify-center">
+        {/* SEÇÃO CENTRAL: PNG DO PRODUTO + PREÇO + PERGUNTA EM DESTAQUE */}
+        <section className="relative z-10 px-[clamp(14px,4vw,22px)] pt-[clamp(4px,0.6dvh,8px)] pb-[clamp(8px,1.25dvh,15px)] flex-1 flex flex-col justify-center gap-[clamp(8px,1.35dvh,15px)]">
           {/* PRODUTO PNG EM DESTAQUE MAIOR COM LEVE ANIMAÇÃO DE FLUTUAÇÃO */}
-          <div className="relative flex flex-col items-center justify-center mb-[clamp(5px,0.85dvh,10px)]">
+          <div className="relative flex flex-col items-center justify-center">
             {/* Brilho âmbar suave atrás do produto recortado */}
             <div
-              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(190px,56vw,290px)] h-[clamp(110px,16dvh,165px)] rounded-full bg-[radial-gradient(circle,_rgba(251,191,36,0.38)_0%,_rgba(245,158,11,0.14)_55%,_transparent_75%)] blur-xl"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(190px,56vw,290px)] h-[clamp(110px,16dvh,165px)] rounded-full bg-[radial-gradient(circle,_rgba(251,191,36,0.4)_0%,_rgba(245,158,11,0.15)_55%,_transparent_75%)] blur-xl"
               aria-hidden="true"
             />
 
@@ -144,11 +157,11 @@ export default function App() {
                   alt="T.G. 15 Tirzepatida 15 mg/0,5mL — Caixa e frasco"
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}
-                  className="animate-product-float relative z-10 h-[clamp(164px,24.5dvh,236px)] w-auto max-w-[92%] object-contain drop-shadow-[0_14px_18px_rgba(43,18,6,0.28)] select-none"
+                  className="animate-product-float relative z-10 h-[clamp(150px,22.5dvh,224px)] w-auto max-w-[92%] object-contain drop-shadow-[0_14px_18px_rgba(43,18,6,0.28)] select-none"
                 />
                 {/* Leve sombreado de contato abaixo do produto */}
                 <div
-                  className="-mt-4 w-[clamp(145px,44vw,225px)] h-3 rounded-full bg-[#2B1206]/24 blur-[6px]"
+                  className="-mt-3.5 w-[clamp(145px,44vw,225px)] h-3 rounded-full bg-[#2B1206]/24 blur-[6px]"
                   aria-hidden="true"
                 />
               </div>
@@ -162,40 +175,78 @@ export default function App() {
             )}
 
             {/* DESTAQUE DE PREÇO logo abaixo do PNG */}
-            <div className="relative z-20 mt-[clamp(4px,0.65dvh,8px)] inline-flex items-center justify-center px-[clamp(13px,3.8vw,20px)] py-[clamp(4px,0.6dvh,7px)] rounded-lg bg-[#2B1206] border border-[#FBBF24] shadow-[0_6px_18px_rgba(43,18,6,0.32)]">
-              <span className="text-[clamp(9.5px,1.3dvh,12px)] font-extrabold tracking-[0.05em] text-[#FFFDF8] tabular-nums whitespace-nowrap leading-none">
+            <div className="relative z-20 mt-[clamp(4px,0.65dvh,8px)] inline-flex items-center justify-center px-[clamp(14px,4vw,22px)] py-[clamp(4px,0.6dvh,7px)] rounded-lg bg-[#2B1206] border border-[#FBBF24] shadow-[0_6px_18px_rgba(43,18,6,0.32)]">
+              <span className="text-[clamp(10px,1.3dvh,12px)] font-extrabold tracking-[0.05em] text-[#FFFDF8] tabular-nums whitespace-nowrap leading-none">
                 OPÇÕES A PARTIR DE{' '}
-                <span className="text-[#FDE047] text-[clamp(10.5px,1.5dvh,13.5px)]">
+                <span className="text-[#FDE047] text-[clamp(11px,1.5dvh,13.5px)]">
                   R$ 229,00
                 </span>
               </span>
             </div>
           </div>
 
-          {/* 4 CARTÕES DE BENEFÍCIOS MODERNOS (2x2 Bento) */}
-          <div className="grid grid-cols-2 gap-[clamp(5px,0.75dvh,8px)]">
-            {BENEFITS.map((benefit, index) => {
-              const Icon = benefit.icon;
-              return (
-                <div
-                  key={benefit.id}
-                  style={{ animationDelay: `${index * 0.55}s` }}
-                  className="animate-card-float flex items-center gap-[clamp(6px,1.5vw,9px)] px-[clamp(7px,1.9vw,10px)] py-[clamp(4px,0.68dvh,8px)] rounded-xl bg-white/88 backdrop-blur-sm border border-[#EAB308]/50 shadow-[0_3px_12px_rgba(74,31,10,0.08),inset_0_1px_0_rgba(255,255,255,0.92)]"
-                >
-                  <div className="w-[clamp(22px,2.95dvh,28px)] h-[clamp(22px,2.95dvh,28px)] rounded-lg bg-gradient-to-br from-[#FEF3C7] to-[#FDE68A] border border-[#F59E0B]/50 flex items-center justify-center shrink-0 shadow-xs">
-                    <Icon
-                      className="w-[clamp(11px,1.45dvh,14px)] h-[clamp(11px,1.45dvh,14px)] text-[#B45309]"
-                      strokeWidth={2.4}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <h2 className="text-[clamp(8.5px,1.15dvh,10.5px)] font-extrabold tracking-[0.02em] text-[#2B1206] leading-tight text-left">
-                    {benefit.title}
-                  </h2>
-                </div>
-              );
-            })}
-          </div>
+          {/* PERGUNTA INTERATIVA EM DESTAQUE: QUANTOS KILOS VOCÊ QUER PERDER? */}
+          <form
+            onSubmit={handleWeightSubmit}
+            noValidate
+            className="w-full rounded-2xl bg-white/95 backdrop-blur-md border-2 border-[#F59E0B] px-[clamp(12px,3.2vw,16px)] py-[clamp(10px,1.4dvh,14px)] shadow-[0_12px_28px_rgba(217,119,6,0.22),inset_0_1px_0_rgba(255,255,255,1)]"
+          >
+            <div className="flex items-center justify-between gap-2 mb-[clamp(6px,0.9dvh,9px)]">
+              <label
+                htmlFor="weight-goal-input"
+                className="flex items-center gap-2 text-[clamp(13px,1.85dvh,17px)] font-extrabold text-[#2B1206] leading-tight"
+              >
+                <span className="w-[clamp(26px,3.6dvh,32px)] h-[clamp(26px,3.6dvh,32px)] rounded-lg bg-gradient-to-br from-[#FDE047] to-[#F59E0B] border border-[#D97706]/40 flex items-center justify-center shrink-0 shadow-xs">
+                  <Scale
+                    className="w-[clamp(14px,1.95dvh,18px)] h-[clamp(14px,1.95dvh,18px)] text-[#240D03]"
+                    strokeWidth={2.5}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span>Quantos kilos você quer perder?</span>
+              </label>
+            </div>
+
+            <div className="flex items-center gap-2.5">
+              <input
+                ref={weightInputRef}
+                id="weight-goal-input"
+                type="text"
+                inputMode="decimal"
+                value={weightGoal}
+                onChange={(e) => {
+                  setWeightGoal(e.target.value);
+                  if (weightError && e.target.value.trim()) {
+                    setWeightError(false);
+                  }
+                }}
+                placeholder="Digite aqui (ex: 10 kg)"
+                aria-invalid={weightError}
+                className={`flex-1 min-w-0 h-[clamp(38px,5dvh,46px)] px-3.5 rounded-xl bg-[#FFFBF2] text-[16px] font-bold text-[#2B1206] placeholder:text-[#9A6B4C]/75 placeholder:font-medium border-2 transition-colors focus:outline-none focus:ring-2 ${
+                  weightError
+                    ? 'border-[#DC2626] focus:ring-[#DC2626]/35'
+                    : 'border-[#E6B34B] focus:border-[#D97706] focus:ring-[#F59E0B]/35'
+                }`}
+              />
+              <a
+                ref={weightOkLinkRef}
+                href={whatsappWeightUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleWeightOkClick}
+                className="inline-flex items-center justify-center gap-1.5 h-[clamp(38px,5dvh,46px)] px-5 rounded-xl bg-gradient-to-b from-[#16A34A] to-[#0E7A38] border-2 border-[#FBBF24]/80 text-white text-sm sm:text-base font-extrabold tracking-wider shadow-[0_6px_16px_rgba(22,163,74,0.35)] hover:brightness-110 active:scale-[0.97] transition-all duration-150 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#F59E0B] whitespace-nowrap shrink-0"
+              >
+                <WhatsAppIcon className="w-4 h-4 sm:w-5 sm:h-5 text-white shrink-0" />
+                <span>OK</span>
+              </a>
+            </div>
+
+            {weightError && (
+              <p className="mt-1.5 text-left text-[11px] font-bold text-[#B91C1C] leading-none">
+                Digite quantos kilos você quer perder para continuar.
+              </p>
+            )}
+          </form>
         </section>
 
         {/* DOCK INFERIOR MODERNO EM ESPRESSO PROFUNDO & ÂMBAR */}
