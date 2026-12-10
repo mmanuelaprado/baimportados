@@ -4,6 +4,8 @@ import {
   BellRing,
   PackageCheck,
   Scale,
+  Snowflake,
+  TreePine,
 } from 'lucide-react';
 import { BrandLogo, CrownIcon } from './components/BrandLogo';
 import { WhatsAppIcon } from './components/WhatsAppIcon';
@@ -14,6 +16,18 @@ const PRODUCT_PNG_URL = '/assets/aistudio/imagem_produto__1__b9db34b8.png';
 
 const WHATSAPP_VIP_URL = 'https://chat.whatsapp.com/LorvCafVodrIN0hx5OkgJb';
 const WHATSAPP_DIRECT_URL = 'https://wa.me/557199269529';
+
+const CHRISTMAS_SNOWFLAKES = [
+  { left: '6%', size: 12, duration: '9.5s', delay: '-1.2s', drift: '14px', opacity: 0.65, gold: false },
+  { left: '16%', size: 9, duration: '11.5s', delay: '-5.8s', drift: '-12px', opacity: 0.55, gold: true },
+  { left: '27%', size: 13, duration: '10.2s', delay: '-3.1s', drift: '18px', opacity: 0.6, gold: false },
+  { left: '39%', size: 10, duration: '12.4s', delay: '-8.4s', drift: '-16px', opacity: 0.5, gold: true },
+  { left: '52%', size: 11, duration: '9.8s', delay: '-2.5s', drift: '12px', opacity: 0.62, gold: false },
+  { left: '64%', size: 14, duration: '11.8s', delay: '-6.9s', drift: '-14px', opacity: 0.58, gold: true },
+  { left: '76%', size: 10, duration: '10.6s', delay: '-4.2s', drift: '16px', opacity: 0.65, gold: false },
+  { left: '87%', size: 12, duration: '9.2s', delay: '-7.6s', drift: '-15px', opacity: 0.6, gold: true },
+  { left: '94%', size: 9, duration: '12.0s', delay: '-0.8s', drift: '-10px', opacity: 0.5, gold: false },
+];
 
 export default function App() {
   const [imageError, setImageError] = useState(false);
@@ -84,6 +98,90 @@ export default function App() {
           <div className="absolute inset-0 bg-gradient-to-b from-[#FFFDF9]/85 via-[#FDF6E9]/55 to-[#FAEED6]/90" />
         </div>
 
+        {/* Animação natalina sutil de flocos de neve e estrelas douradas */}
+        <div
+          className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+          aria-hidden="true"
+        >
+          {CHRISTMAS_SNOWFLAKES.map((flake, index) => (
+            <span
+              key={index}
+              className="animate-snow-fall absolute -top-6 select-none"
+              style={
+                {
+                  left: flake.left,
+                  '--snow-duration': flake.duration,
+                  '--snow-delay': flake.delay,
+                  '--snow-drift': flake.drift,
+                  '--snow-opacity': flake.opacity,
+                } as React.CSSProperties
+              }
+            >
+              <Snowflake
+                style={{ width: flake.size, height: flake.size }}
+                className={
+                  flake.gold
+                    ? 'text-[#F59E0B] drop-shadow-[0_0_4px_rgba(245,158,11,0.45)]'
+                    : 'text-white drop-shadow-[0_1px_3px_rgba(43,18,6,0.22)]'
+                }
+                strokeWidth={2.2}
+              />
+            </span>
+          ))}
+        </div>
+
+        {/* Enfeites natalinos discretos nos cantos superiores */}
+        <div
+          className="pointer-events-none absolute top-[3px] left-3 sm:left-4 z-20 animate-ornament-sway"
+          aria-hidden="true"
+        >
+          <svg
+            width="22"
+            height="34"
+            viewBox="0 0 22 34"
+            fill="none"
+            className="drop-shadow-[0_3px_6px_rgba(43,18,6,0.25)]"
+          >
+            <line x1="11" y1="0" x2="11" y2="11" stroke="#B45309" strokeWidth="1.4" />
+            <rect x="8.5" y="10" width="5" height="3" rx="1" fill="#FDE047" stroke="#92400E" strokeWidth="0.8" />
+            <circle cx="11" cy="21.5" r="8.5" fill="url(#baubleCrimson)" stroke="#FDE047" strokeWidth="1.2" />
+            <circle cx="8.5" cy="18.5" r="2.2" fill="#FFFFFF" fillOpacity="0.45" />
+            <defs>
+              <radialGradient id="baubleCrimson" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stopColor="#EF4444" />
+                <stop offset="65%" stopColor="#B91C1C" />
+                <stop offset="100%" stopColor="#7F1D1D" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div
+          className="pointer-events-none absolute top-[3px] right-3 sm:right-4 z-20 animate-ornament-sway"
+          style={{ animationDelay: '-1.8s' }}
+          aria-hidden="true"
+        >
+          <svg
+            width="22"
+            height="34"
+            viewBox="0 0 22 34"
+            fill="none"
+            className="drop-shadow-[0_3px_6px_rgba(43,18,6,0.25)]"
+          >
+            <line x1="11" y1="0" x2="11" y2="11" stroke="#B45309" strokeWidth="1.4" />
+            <rect x="8.5" y="10" width="5" height="3" rx="1" fill="#FDE047" stroke="#92400E" strokeWidth="0.8" />
+            <circle cx="11" cy="21.5" r="8.5" fill="url(#baubleGold)" stroke="#FEF08A" strokeWidth="1.2" />
+            <circle cx="8.5" cy="18.5" r="2.2" fill="#FFFFFF" fillOpacity="0.55" />
+            <defs>
+              <radialGradient id="baubleGold" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stopColor="#FEF08A" />
+                <stop offset="60%" stopColor="#F59E0B" />
+                <stop offset="100%" stopColor="#B45309" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
         {/* Top honey-amber accent bar */}
         <div
           className="relative z-10 h-[3px] w-full bg-amber-metallic shrink-0"
@@ -124,19 +222,52 @@ export default function App() {
               </h1>
             </div>
 
-            <p className="text-[clamp(13.5px,1.88dvh,18px)] font-extrabold text-[#2B1206] leading-snug text-balance max-w-[360px]">
-              com as melhores{' '}
-              <span className="text-amber-metallic font-extrabold underline decoration-[#F59E0B]/80 decoration-2 underline-offset-3">
-                PROMOÇÕES
-              </span>{' '}
-              de canetas?
-            </p>
+            {/* PROMOÇÃO DE NATAL + VALOR EM DESTAQUE */}
+            <div className="relative mt-[clamp(4px,0.7dvh,8px)] w-full max-w-[385px] rounded-xl bg-gradient-to-r from-[#7F1D1D] via-[#991B1B] to-[#7F1D1D] border border-[#FDE047]/85 px-[clamp(10px,3vw,16px)] py-[clamp(6px,0.95dvh,10px)] shadow-[0_8px_22px_rgba(127,29,29,0.32),inset_0_1px_0_rgba(254,240,138,0.4)] overflow-hidden">
+              <span
+                className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-[#FEF08A]/30 to-transparent animate-strip-sheen"
+                aria-hidden="true"
+              />
+              <div className="relative z-10 flex items-center justify-center gap-1.5">
+                <TreePine
+                  className="animate-holiday-twinkle w-[clamp(12px,1.65dvh,15px)] h-[clamp(12px,1.65dvh,15px)] text-[#86EFAC] shrink-0"
+                  strokeWidth={2.3}
+                  aria-hidden="true"
+                />
+                <p className="text-[clamp(9.5px,1.35dvh,12.5px)] font-extrabold tracking-[0.025em] text-[#FEF9C3] uppercase leading-none whitespace-nowrap">
+                  Promoção de Natal até o dia 15/12
+                </p>
+                <Snowflake
+                  className="animate-holiday-twinkle w-[clamp(11px,1.55dvh,14px)] h-[clamp(11px,1.55dvh,14px)] text-[#FDE047] shrink-0"
+                  strokeWidth={2.3}
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="relative z-10 mt-1 text-[clamp(11.5px,1.62dvh,14.5px)] font-extrabold tracking-[0.04em] text-white tabular-nums leading-tight whitespace-nowrap">
+                OPÇÕES A PARTIR DE{' '}
+                <span className="text-[#FDE047] text-[clamp(13px,1.9dvh,17px)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
+                  R$ 229,00
+                </span>
+              </p>
+            </div>
 
-            {/* TEXTO DE CONVITE */}
-            <p className="mt-[clamp(2px,0.5dvh,6px)] mx-auto max-w-[370px] text-[clamp(10px,1.38dvh,12.5px)] leading-snug text-[#5C3118] font-medium text-balance">
-              Entre gratuitamente no nosso grupo exclusivo e fique por dentro das
-              melhores ofertas, novidades e oportunidades!
-            </p>
+            {/* TEXTO DE CONVITE — Cartão editorial elegante harmonizado com a identidade visual */}
+            <div className="mt-[clamp(5px,0.8dvh,9px)] mx-auto w-full max-w-[385px] rounded-xl bg-gradient-to-r from-[#FFFDF9]/95 via-[#FEF5DF]/95 to-[#FFFDF9]/95 backdrop-blur-sm border border-[#F59E0B]/55 px-[clamp(10px,3vw,16px)] py-[clamp(5px,0.75dvh,8px)] shadow-[0_6px_18px_rgba(74,31,10,0.09),inset_0_1px_0_rgba(255,255,255,0.95)]">
+              <div
+                className="mx-auto mb-1 h-[2px] w-12 rounded-full bg-gradient-to-r from-transparent via-[#D97706] to-transparent"
+                aria-hidden="true"
+              />
+              <p className="text-[clamp(10.5px,1.42dvh,13px)] leading-snug text-[#4A220D] font-semibold text-balance">
+                Entre{' '}
+                <span className="font-extrabold text-[#B45309]">
+                  gratuitamente
+                </span>{' '}
+                no nosso grupo exclusivo e fique por dentro das{' '}
+                <span className="font-extrabold text-[#2B1206]">
+                  melhores ofertas, novidades e oportunidades!
+                </span>
+              </p>
+            </div>
           </div>
         </section>
 
@@ -173,16 +304,6 @@ export default function App() {
                 </span>
               </div>
             )}
-
-            {/* DESTAQUE DE PREÇO logo abaixo do PNG */}
-            <div className="relative z-20 mt-[clamp(4px,0.65dvh,8px)] inline-flex items-center justify-center px-[clamp(14px,4vw,22px)] py-[clamp(4px,0.6dvh,7px)] rounded-lg bg-[#2B1206] border border-[#FBBF24] shadow-[0_6px_18px_rgba(43,18,6,0.32)]">
-              <span className="text-[clamp(10px,1.3dvh,12px)] font-extrabold tracking-[0.05em] text-[#FFFDF8] tabular-nums whitespace-nowrap leading-none">
-                OPÇÕES A PARTIR DE{' '}
-                <span className="text-[#FDE047] text-[clamp(11px,1.5dvh,13.5px)]">
-                  R$ 229,00
-                </span>
-              </span>
-            </div>
           </div>
 
           {/* PERGUNTA INTERATIVA EM DESTAQUE: QUANTOS KILOS VOCÊ QUER PERDER? */}

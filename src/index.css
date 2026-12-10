@@ -224,6 +224,60 @@
   animation: whatsappPulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
 
+/* Christmas snowfall & festive twinkle animations (compositor-only) */
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -12%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.72);
+  }
+  85% {
+    opacity: var(--snow-opacity, 0.72);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 18px), 108dvh, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes holidayTwinkle {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14) rotate(8deg);
+  }
+}
+
+@keyframes ornamentSway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+.animate-snow-fall {
+  animation: snowFall var(--snow-duration, 9s) linear var(--snow-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.animate-holiday-twinkle {
+  animation: holidayTwinkle 2.6s ease-in-out infinite;
+}
+
+.animate-ornament-sway {
+  animation: ornamentSway 3.8s ease-in-out infinite;
+  transform-origin: top center;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-logo-enter,
   .animate-seal-enter,
@@ -236,7 +290,10 @@
   .animate-cta-pulse,
   .animate-halo-glow,
   .animate-whatsapp-float,
-  .animate-whatsapp-pulse {
+  .animate-whatsapp-pulse,
+  .animate-snow-fall,
+  .animate-holiday-twinkle,
+  .animate-ornament-sway {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
