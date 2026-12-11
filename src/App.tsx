@@ -243,12 +243,19 @@ export default function App() {
                   aria-hidden="true"
                 />
               </div>
-              <p className="relative z-10 mt-1 text-[clamp(11.5px,1.62dvh,14.5px)] font-extrabold tracking-[0.04em] text-white tabular-nums leading-tight whitespace-nowrap">
-                OPÇÕES A PARTIR DE{' '}
-                <span className="text-[#FDE047] text-[clamp(13px,1.9dvh,17px)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.4)]">
-                  R$ 229,00
+              <div className="relative z-10 mt-1.5 flex flex-col items-center">
+                <span className="text-[clamp(9px,1.2dvh,11px)] font-bold tracking-[0.14em] text-[#FEF3C7]/95 uppercase leading-none">
+                  OPÇÕES A PARTIR DE
                 </span>
-              </p>
+                <p className="mt-0.5 font-extrabold tracking-tight text-[#FDE047] tabular-nums leading-none whitespace-nowrap drop-shadow-[0_3px_10px_rgba(0,0,0,0.5)]">
+                  <span className="text-[clamp(1rem,2.1dvh,1.3rem)] font-extrabold text-[#FEF08A] mr-1">
+                    R$
+                  </span>
+                  <span className="text-[clamp(1.75rem,4dvh,2.5rem)] font-black">
+                    239,00
+                  </span>
+                </p>
+              </div>
             </div>
 
             {/* TEXTO DE CONVITE — Cartão editorial elegante harmonizado com a identidade visual */}
@@ -288,7 +295,7 @@ export default function App() {
                   alt="T.G. 15 Tirzepatida 15 mg/0,5mL — Caixa e frasco"
                   referrerPolicy="no-referrer"
                   onError={() => setImageError(true)}
-                  className="animate-product-float relative z-10 h-[clamp(150px,22.5dvh,224px)] w-auto max-w-[92%] object-contain drop-shadow-[0_14px_18px_rgba(43,18,6,0.28)] select-none"
+                  className="animate-product-float relative z-10 h-[clamp(134px,20dvh,206px)] w-auto max-w-[92%] object-contain drop-shadow-[0_14px_18px_rgba(43,18,6,0.28)] select-none"
                 />
                 {/* Leve sombreado de contato abaixo do produto */}
                 <div
