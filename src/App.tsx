@@ -13,6 +13,7 @@ import { WhatsAppIcon } from './components/WhatsAppIcon';
 const BACKGROUND_IMAGE_URL =
   '/src/assets/images/tg15_tirzepatida_modern_amber_1796834393929.jpg';
 const PRODUCT_PNG_URL = '/assets/aistudio/imagem_produto__1__b9db34b8.png';
+const SECOND_PRODUCT_PNG_URL = '/assets/aistudio/18_1789092965_33f927_ab3f5b1f.png';
 
 const WHATSAPP_VIP_URL = 'https://chat.whatsapp.com/LorvCafVodrIN0hx5OkgJb';
 const WHATSAPP_DIRECT_URL = 'https://wa.me/557199269529';
@@ -30,7 +31,8 @@ const CHRISTMAS_SNOWFLAKES = [
 ];
 
 export default function App() {
-  const [imageError, setImageError] = useState(false);
+  const [primaryImageError, setPrimaryImageError] = useState(false);
+  const [secondaryImageError, setSecondaryImageError] = useState(false);
   const [clickedFullGroups, setClickedFullGroups] = useState<
     Record<number, boolean>
   >({});
@@ -280,37 +282,64 @@ export default function App() {
 
         {/* SEÇÃO CENTRAL: PNG DO PRODUTO + PREÇO + PERGUNTA EM DESTAQUE */}
         <section className="relative z-10 px-[clamp(14px,4vw,22px)] pt-[clamp(4px,0.6dvh,8px)] pb-[clamp(8px,1.25dvh,15px)] flex-1 flex flex-col justify-center gap-[clamp(8px,1.35dvh,15px)]">
-          {/* PRODUTO PNG EM DESTAQUE MAIOR COM LEVE ANIMAÇÃO DE FLUTUAÇÃO */}
-          <div className="relative flex flex-col items-center justify-center">
-            {/* Brilho âmbar suave atrás do produto recortado */}
+          {/* PRODUTOS PNG EM DESTAQUE LADO A LADO COM LEVE ANIMAÇÃO DE FLUTUAÇÃO */}
+          <div className="relative flex items-center justify-center">
+            {/* Brilho âmbar suave atrás dos produtos recortados */}
             <div
-              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(190px,56vw,290px)] h-[clamp(110px,16dvh,165px)] rounded-full bg-[radial-gradient(circle,_rgba(251,191,36,0.4)_0%,_rgba(245,158,11,0.15)_55%,_transparent_75%)] blur-xl"
+              className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[clamp(230px,74vw,370px)] h-[clamp(105px,15dvh,155px)] rounded-full bg-[radial-gradient(circle,_rgba(251,191,36,0.42)_0%,_rgba(245,158,11,0.16)_55%,_transparent_75%)] blur-xl"
               aria-hidden="true"
             />
 
-            {!imageError ? (
-              <div className="relative z-10 flex flex-col items-center -my-[clamp(6px,1dvh,12px)]">
-                <img
-                  src={PRODUCT_PNG_URL}
-                  alt="T.G. 15 Tirzepatida 15 mg/0,5mL — Caixa e frasco"
-                  referrerPolicy="no-referrer"
-                  onError={() => setImageError(true)}
-                  className="animate-product-float relative z-10 h-[clamp(134px,20dvh,206px)] w-auto max-w-[92%] object-contain drop-shadow-[0_14px_18px_rgba(43,18,6,0.28)] select-none"
-                />
-                {/* Leve sombreado de contato abaixo do produto */}
-                <div
-                  className="-mt-3.5 w-[clamp(145px,44vw,225px)] h-3 rounded-full bg-[#2B1206]/24 blur-[6px]"
-                  aria-hidden="true"
-                />
-              </div>
-            ) : (
-              <div className="w-[clamp(180px,54vw,260px)] h-[clamp(130px,20dvh,190px)] rounded-2xl border border-[#F59E0B]/50 flex flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-[#FEF3C7] to-[#FDE68A]">
-                <PackageCheck className="w-8 h-8 text-[#B45309] mb-1" aria-hidden="true" />
-                <span className="text-xs font-extrabold text-[#2B1206]">
-                  T.G. 15 Tirzepatida
-                </span>
-              </div>
-            )}
+            <div className="relative z-10 w-full flex items-end justify-center gap-[clamp(8px,2.5vw,16px)] -my-[clamp(4px,0.75dvh,8px)]">
+              {/* PRODUTO 1: T.G. 15 */}
+              {!primaryImageError ? (
+                <div className="flex-1 max-w-[47%] flex flex-col items-center">
+                  <img
+                    src={PRODUCT_PNG_URL}
+                    alt="T.G. 15 Tirzepatida 15 mg/0,5mL — Caixa e frasco"
+                    referrerPolicy="no-referrer"
+                    onError={() => setPrimaryImageError(true)}
+                    className="animate-product-float relative z-10 h-[clamp(112px,17dvh,172px)] w-auto max-w-full object-contain drop-shadow-[0_12px_16px_rgba(43,18,6,0.28)] select-none"
+                  />
+                  <div
+                    className="-mt-2.5 w-[clamp(105px,30vw,155px)] h-2.5 rounded-full bg-[#2B1206]/24 blur-[5px]"
+                    aria-hidden="true"
+                  />
+                </div>
+              ) : (
+                <div className="flex-1 max-w-[47%] h-[clamp(112px,17dvh,172px)] rounded-2xl border border-[#F59E0B]/50 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-b from-[#FEF3C7] to-[#FDE68A]">
+                  <PackageCheck className="w-7 h-7 text-[#B45309] mb-1" aria-hidden="true" />
+                  <span className="text-[11px] font-extrabold text-[#2B1206]">
+                    T.G. 15 Tirzepatida
+                  </span>
+                </div>
+              )}
+
+              {/* PRODUTO 2: TIRZEC 15 */}
+              {!secondaryImageError ? (
+                <div className="flex-1 max-w-[47%] flex flex-col items-center">
+                  <img
+                    src={SECOND_PRODUCT_PNG_URL}
+                    alt="TIRZEC 15 Tirzepatida 15 mg/0,5 mL — Caixa e 4 frascos"
+                    referrerPolicy="no-referrer"
+                    onError={() => setSecondaryImageError(true)}
+                    style={{ animationDelay: '-2.2s' }}
+                    className="animate-product-float relative z-10 h-[clamp(112px,17dvh,172px)] w-auto max-w-full object-contain drop-shadow-[0_12px_16px_rgba(43,18,6,0.28)] select-none"
+                  />
+                  <div
+                    className="-mt-2.5 w-[clamp(105px,30vw,155px)] h-2.5 rounded-full bg-[#2B1206]/24 blur-[5px]"
+                    aria-hidden="true"
+                  />
+                </div>
+              ) : (
+                <div className="flex-1 max-w-[47%] h-[clamp(112px,17dvh,172px)] rounded-2xl border border-[#F59E0B]/50 flex flex-col items-center justify-center p-2 text-center bg-gradient-to-b from-[#FEF3C7] to-[#FDE68A]">
+                  <PackageCheck className="w-7 h-7 text-[#B45309] mb-1" aria-hidden="true" />
+                  <span className="text-[11px] font-extrabold text-[#2B1206]">
+                    TIRZEC 15 Tirzepatida
+                  </span>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* PERGUNTA INTERATIVA EM DESTAQUE: QUANTOS KILOS VOCÊ QUER PERDER? */}
