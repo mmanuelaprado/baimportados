@@ -1,13 +1,13 @@
 import React from 'react';
 
 export function CrownIcon({
-  className = 'w-6 h-6',
-  variant = 'amber',
+  className = 'w-7 h-5',
+  variant = 'gold',
 }: {
   className?: string;
-  variant?: 'amber' | 'espresso';
+  variant?: 'gold' | 'emerald';
 }) {
-  const gradId = variant === 'espresso' ? 'crownEspresso' : 'crownAmber';
+  const gradId = variant === 'emerald' ? 'crownEmerald' : 'crownLuxuryGold';
 
   return (
     <svg
@@ -18,24 +18,24 @@ export function CrownIcon({
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="crownAmber" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#B45309" />
-          <stop offset="32%" stopColor="#F59E0B" />
-          <stop offset="55%" stopColor="#FDE047" />
-          <stop offset="80%" stopColor="#D97706" />
-          <stop offset="100%" stopColor="#92400E" />
+        <linearGradient id="crownLuxuryGold" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FEF08A" />
+          <stop offset="28%" stopColor="#FDE047" />
+          <stop offset="55%" stopColor="#F59E0B" />
+          <stop offset="82%" stopColor="#FDE68A" />
+          <stop offset="100%" stopColor="#B45309" />
         </linearGradient>
-        <linearGradient id="crownEspresso" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#2B1206" />
-          <stop offset="50%" stopColor="#4A1F0A" />
-          <stop offset="100%" stopColor="#240E04" />
+        <linearGradient id="crownEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#064E3B" />
+          <stop offset="55%" stopColor="#022C22" />
+          <stop offset="100%" stopColor="#011812" />
         </linearGradient>
       </defs>
       <path
         d="M6 34L3 13L18.5 23L32 7L45.5 23L61 13L58 34H6Z"
         fill={`url(#${gradId})`}
-        stroke={variant === 'espresso' ? '#F59E0B' : '#FFF7D6'}
-        strokeOpacity="0.7"
+        stroke={variant === 'emerald' ? '#FDE047' : '#FFFBEB'}
+        strokeOpacity="0.85"
         strokeWidth="1.5"
         strokeLinejoin="round"
       />
@@ -51,19 +51,19 @@ export function CrownIcon({
         cx="32"
         cy="5"
         r="3"
-        fill={variant === 'espresso' ? '#D97706' : '#FEF08A'}
+        fill={variant === 'emerald' ? '#FDE047' : '#FFFBEB'}
       />
       <circle
         cx="3"
         cy="11"
         r="2.5"
-        fill={variant === 'espresso' ? '#F59E0B' : '#FBBF24'}
+        fill={variant === 'emerald' ? '#F59E0B' : '#FEF08A'}
       />
       <circle
         cx="61"
         cy="11"
         r="2.5"
-        fill={variant === 'espresso' ? '#F59E0B' : '#FBBF24'}
+        fill={variant === 'emerald' ? '#F59E0B' : '#FEF08A'}
       />
     </svg>
   );
@@ -71,24 +71,30 @@ export function CrownIcon({
 
 export function BrandLogo() {
   return (
-    <div className="flex flex-col items-center select-none" aria-label="BA IMPORTADOS">
-      {/* Small royal amber-gold crown over the initials */}
-      <CrownIcon className="w-[clamp(22px,3.2dvh,30px)] h-[clamp(15px,2.2dvh,21px)] mb-[clamp(1px,0.2dvh,3px)] drop-shadow-[0_2px_6px_rgba(217,119,6,0.3)]" />
+    <div className="relative flex flex-col items-center select-none" aria-label="BA IMPORTADOS">
+      {/* Iluminação dourada suave atrás da coroa e monograma */}
+      <div
+        className="pointer-events-none absolute -top-2 left-1/2 -translate-x-1/2 w-44 h-24 rounded-full bg-[radial-gradient(circle,_rgba(253,224,71,0.32)_0%,_rgba(245,158,11,0.12)_55%,_transparent_75%)] blur-lg"
+        aria-hidden="true"
+      />
 
-      {/* Large luxury BA monogram in deep espresso with warm metallic sheen */}
-      <div className="relative flex items-center justify-center">
-        <span className="font-display text-[clamp(1.85rem,4.4dvh,2.9rem)] font-extrabold tracking-[0.06em] leading-none text-[#2B1206] drop-shadow-[0_2px_10px_rgba(245,158,11,0.18)]">
+      {/* Coroa real dourada */}
+      <CrownIcon className="relative z-10 w-9 h-6 sm:w-10 sm:h-7 mb-1 drop-shadow-[0_4px_12px_rgba(253,224,71,0.55)]" />
+
+      {/* Monograma luxuoso em ouro metálico com profundidade */}
+      <div className="relative z-10 flex items-center justify-center">
+        <span className="font-display text-4xl sm:text-[2.75rem] font-extrabold tracking-[0.08em] leading-none text-gold-metallic drop-shadow-[0_4px_14px_rgba(0,0,0,0.65)]">
           BA
         </span>
       </div>
 
-      {/* Sleek amber rule + IMPORTADOS below */}
-      <div className="mt-[clamp(1px,0.35dvh,4px)] flex items-center gap-2 w-full max-w-[clamp(150px,40vw,200px)] justify-center">
-        <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#D97706] to-[#F59E0B]" />
-        <span className="font-display text-[clamp(8.5px,1.2dvh,10.5px)] font-bold tracking-[0.3em] text-[#92400E] uppercase whitespace-nowrap pl-[0.3em]">
+      {/* Filetes dourados + IMPORTADOS com presença */}
+      <div className="relative z-10 mt-1.5 flex items-center gap-2.5 w-full max-w-[230px] justify-center">
+        <span className="h-[1.5px] flex-1 bg-gradient-to-r from-transparent via-[#F59E0B] to-[#FDE047]" />
+        <span className="font-display text-xs sm:text-[13px] font-bold tracking-[0.32em] text-[#FEF08A] uppercase whitespace-nowrap pl-[0.32em] drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)]">
           IMPORTADOS
         </span>
-        <span className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#D97706] to-[#F59E0B]" />
+        <span className="h-[1.5px] flex-1 bg-gradient-to-l from-transparent via-[#F59E0B] to-[#FDE047]" />
       </div>
     </div>
   );
